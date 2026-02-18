@@ -58,7 +58,7 @@ class UsersController {
     @GetMapping("/me")
     @PreAuthorize("isAuthenticated()")
     public UserResponse getUser(@AuthenticationPrincipal User user) {
-        return UserResponse.fromWithItems(usersService.getById(user.getId()));
+        return UserResponse.from(usersService.getById(user.getId()));
     }
 
     @GetMapping("/{id}")

@@ -25,7 +25,7 @@ public class ItemsService {
     public Page<Item> getItems(int page) {
         Pageable pageable = PageRequest.of(
                 page,
-                20,
+                10,
                 Sort.by("createdAt").descending().and(Sort.by("title").ascending())
         );
         return itemRepository.findAll(pageable);
@@ -34,7 +34,7 @@ public class ItemsService {
     public Page<Item> getItemsByCity(int cityId, int page) {
         Pageable pageable = PageRequest.of(
                 page,
-                20,
+                10,
                 Sort.by("createdAt").descending().and(Sort.by("title").ascending())
         );
         return itemRepository.findAllByCity_Id(cityId, pageable);

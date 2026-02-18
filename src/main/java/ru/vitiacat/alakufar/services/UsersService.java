@@ -12,6 +12,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import ru.vitiacat.alakufar.dto.UserRegistrationDto;
 import ru.vitiacat.alakufar.entities.User;
 import ru.vitiacat.alakufar.repositories.UserRepository;
+
 import java.util.UUID;
 
 @Service
@@ -28,7 +29,6 @@ public class UsersService implements UserDetailsService {
         User user = new User();
         user.setEmail(dto.getEmail());
         user.setName(dto.getName());
-        user.setCity(dto.getCity());
         user.setPassword(passwordEncoder.encode(dto.getPassword()));
 
         userRepository.save(user);

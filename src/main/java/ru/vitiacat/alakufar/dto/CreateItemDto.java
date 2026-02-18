@@ -16,7 +16,10 @@ public class CreateItemDto {
     @NotBlank
     private String description;
 
+    @NotNull
+    private Integer cityId;
+
     @DecimalMax("9999999.0")
     @NotNull
-    private double price;
+    private Double price;
 }

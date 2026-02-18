@@ -10,6 +10,7 @@ public class UserLoginDto {
     @Email
     @NotBlank
     private String email;
+
     @Size(min = 8, max = 64)
     @NotBlank
     private String password;

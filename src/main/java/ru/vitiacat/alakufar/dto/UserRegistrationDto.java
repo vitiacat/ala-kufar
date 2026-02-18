@@ -17,6 +17,4 @@ public class UserRegistrationDto {
     @NotBlank
     @Size(min = 2, max = 12)
     private String name;
-    @NotBlank
-    private String city;
 }

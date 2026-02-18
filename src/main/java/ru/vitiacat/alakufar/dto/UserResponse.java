@@ -13,18 +13,16 @@ import java.util.UUID;
 public class UserResponse {
     private UUID id;
     private String name;
-    private String city;
     private @Nullable List<ItemResponse> items;
 
     public static UserResponse from(User user) {
-        return new UserResponse(user.getId(), user.getName(), user.getCity(), null);
+        return new UserResponse(user.getId(), user.getName(), null);
     }
 
     public static UserResponse fromWithItems(User user) {
         return new UserResponse(
                 user.getId(),
                 user.getName(),
-                user.getCity(),
                 user.getItems().stream().map(ItemResponse::from).toList()
         );
     }

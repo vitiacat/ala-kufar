@@ -6,6 +6,7 @@ type PagedItems = { pages: number; items: Item[] };
 
 const page = ref(1);
 const city = ref<string | undefined>(undefined);
+const search = ref<string>("");
 const items = ref<PagedItems | null>(null);
 
 const { data: cities } = await useFetch<City[]>("/api/cities");
@@ -15,7 +16,12 @@ const citiesAsItems = computed(() =>
 
 watchEffect(async () => {
     const { data } = await useFetch<PagedItems>(
-        "/api/items?page=" + (page.value - 1) + "&city=" + (city.value ?? ""),
+        "/api/items?page=" +
+            (page.value - 1) +
+            "&city=" +
+            (city.value ?? "") +
+            "&query=" +
+            search.value,
     );
     if (data.value) {
         items.value = data.value;
@@ -45,6 +51,13 @@ watchEffect(async () => {
                     icon="i-lucide-x"
                 />
             </div>
+            <UInput
+                class="w-full"
+                icon="i-lucide-search"
+                v-model="search"
+                placeholder="Поиск"
+                @input="page = 1"
+            />
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <ItemCard
                     v-for="item in items.items"

@@ -31,15 +31,10 @@ class ItemsController {
 
     @GetMapping
     public PagedItemResponse getAll(@RequestParam(required = false, defaultValue = "0") int page,
-                                    @RequestParam(required = false) Optional<Integer> city) {
-        Page<Item> items;
+                                    @RequestParam(required = false) Optional<Integer> city,
+                                    @RequestParam(required = false) Optional<String> query) {
 
-        if (city.isPresent()) {
-            items = itemsService.getItemsByCity(city.get(), page);
-        } else {
-            items = itemsService.getItems(page);
-        }
-
+        Page<Item> items = itemsService.getAllItems(query, city, page);
         return PagedItemResponse.fromWithAuthor(items);
     }
 

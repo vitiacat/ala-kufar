@@ -14,6 +14,7 @@ import ru.vitiacat.alakufar.entities.User;
 import ru.vitiacat.alakufar.repositories.CityRepository;
 import ru.vitiacat.alakufar.repositories.ItemRepository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -22,22 +23,16 @@ public class ItemsService {
     private final ItemRepository itemRepository;
     private final CityRepository cityRepository;
 
-    public Page<Item> getItems(int page) {
+    public Page<Item> getAllItems(Optional<String> query, Optional<Integer> cityId, int page) {
         Pageable pageable = PageRequest.of(
                 page,
                 10,
                 Sort.by("createdAt").descending().and(Sort.by("title").ascending())
         );
-        return itemRepository.findAll(pageable);
-    }
 
-    public Page<Item> getItemsByCity(int cityId, int page) {
-        Pageable pageable = PageRequest.of(
-                page,
-                10,
-                Sort.by("createdAt").descending().and(Sort.by("title").ascending())
-        );
-        return itemRepository.findAllByCity_Id(cityId, pageable);
+        String searchQuery = (query.isPresent() && !query.get().isBlank()) ? '%' + query.get().toLowerCase() + '%' : null;
+
+        return itemRepository.search(searchQuery, cityId.orElse(null), pageable);
     }
 
     public Item getItem(UUID id) {

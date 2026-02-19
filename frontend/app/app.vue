@@ -24,7 +24,7 @@ const { data: user } = await useFetch<User>("/api/users/me", {
 
 <template>
     <UApp>
-        <UHeader>
+        <UHeader :toggle="false">
             <template #left>
                 <ULink to="/" :active="false">Аля-Куфар</ULink>
             </template>
